@@ -1,9 +1,11 @@
-name: AWS CI/CD Test
+name: CI-CD
 
 on:
   push:
     branches:
       - main
+
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -24,3 +26,7 @@ jobs:
       - name: Test AWS identity
         run: |
           aws sts get-caller-identity
+
+      - name: Deploy website to S3
+        run: |
+          aws s3 sync . s3://${{ secrets.S3_BUCKET }} --delete
